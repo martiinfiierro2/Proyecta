@@ -1,0 +1,20 @@
+/* Las velocidades están en tokens.css. La interfaz sigue visible sin animaciones. */
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes breathe { 50% { opacity: .4; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome__mark, .welcome__intro, .welcome h1, .welcome__description, .suggestions, .composer-area { animation: enter var(--duration-enter) var(--ease-out) both; }
+  .welcome__intro { animation-delay: 35ms; }
+  .welcome h1 { animation-delay: 65ms; }
+  .welcome__description { animation-delay: 95ms; }
+  .suggestions { animation-delay: 125ms; }
+  .composer-area { animation-delay: 155ms; }
+  .message { animation: enter 220ms var(--ease-out); }
+  .recording-dot { animation: breathe 1.2s ease-in-out infinite; }
+  button, .sidebar-link { transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast); }
+  button:active:enabled { transform: translateY(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+}
